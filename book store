@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marginalia — An Independent Bookstore</title>
+
+<!-- Bootstrap -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Source+Serif+4:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ink:        #1B2430;
+    --parchment:  #F2E8D5;
+    --burgundy:   #7A2E2E;
+    --gold:       #C9A15A;
+    --paper:      #FAF6EF;
+    --ink-soft:   #4A5568;
+    --hairline:   rgba(27,36,48,0.14);
+  }
+
+  *{ box-sizing: border-box; }
+
+  body{
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Source Serif 4', Georgia, serif;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, .display-font{
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .eyebrow, .nav-link, .btn, .label-font, .navbar-brand{
+    font-family: 'Inter', sans-serif;
+  }
+
+  .eyebrow{
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--burgundy);
+  }
+
+  /* ---------- Navbar ---------- */
+  .navbar{
+    background: var(--paper);
+    border-bottom: 1px solid var(--hairline);
+    padding-top: 1.1rem;
+    padding-bottom: 1.1rem;
+  }
+  .navbar-brand{
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--ink) !important;
+    letter-spacing: -0.01em;
+  }
+  .navbar-brand em{
+    font-style: italic;
+    color: var(--burgundy);
+  }
+  .nav-link{
+    color: var(--ink) !important;
+    font-size: 0.92rem;
+    font-weight: 500;
+    margin: 0 0.6rem;
+    padding-bottom: 4px;
+    border-bottom: 1px solid transparent;
+    transition: border-color .2s ease;
+  }
+  .nav-link:hover{ border-bottom-color: var(--burgundy); }
+  .btn-ink{
+    background: var(--ink);
+    color: var(--paper);
+    font-weight: 500;
+    font-size: 0.88rem;
+    padding: 0.55rem 1.3rem;
+    border-radius: 2px;
+    border: 1px solid var(--ink);
+  }
+  .btn-ink:hover{ background: var(--burgundy); border-color: var(--burgundy); color: var(--paper); }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background: var(--ink);
+    color: var(--parchment);
+    position: relative;
+    overflow: hidden;
+    padding: 6rem 0 5rem;
+  }
+  .hero::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(180deg, rgba(242,232,213,0.035) 0px, rgba(242,232,213,0.035) 1px, transparent 1px, transparent 34px);
+    pointer-events: none;
+  }
+  .hero h1{
+    font-size: clamp(2.6rem, 5vw, 4.2rem);
+    color: var(--paper);
+    line-height: 1.05;
+  }
+  .hero h1 .italic-accent{
+    font-style: italic;
+    font-weight: 400;
+    color: var(--gold);
+  }
+  .hero p.lead{
+    color: rgba(250,246,239,0.78);
+    font-size: 1.15rem;
+    max-width: 30rem;
+  }
+  .hero .eyebrow{ color: var(--gold); }
+
+  .search-bar{
+    background: var(--paper);
+    border-radius: 2px;
+    padding: 0.35rem;
+    max-width: 30rem;
+    border: 1px solid rgba(242,232,213,0.2);
+  }
+  .search-bar input{
+    border: none;
+    background: transparent;
+    font-family: 'Source Serif 4', serif;
+    padding: 0.55rem 0.8rem;
+  }
+  .search-bar input:focus{ outline: none; box-shadow: none; }
+  .search-bar .btn{
+    background: var(--burgundy);
+    color: var(--paper);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-radius: 1px;
+    padding: 0.55rem 1.2rem;
+  }
+
+  /* signature: stacked spines */
+  .spine-stack{
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    height: 320px;
+  }
+  .spine{
+    border-radius: 2px 2px 0 0;
+    box-shadow: 0 12px 24px rgba(0,0,0,0.35);
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 1rem;
+  }
+  .spine span{
+    writing-mode: vertical-rl;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    color: rgba(250,246,239,0.85);
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  /* ---------- Section framing ---------- */
+  .section{ padding: 5.5rem 0; }
+  .section-head{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 2.75rem;
+    border-bottom: 1px solid var(--hairline);
+    padding-bottom: 1.25rem;
+  }
+  .section-head h2{ font-size: 2.1rem; margin: 0.35rem 0 0; }
+  .section-num{
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+  }
+
+  /* ---------- Book cards ---------- */
+  .book-card{ text-decoration: none; color: inherit; display: block; }
+  .book-cover{
+    aspect-ratio: 3/4.4;
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 1.6rem;
+    position: relative;
+    box-shadow: 0 18px 30px -14px rgba(27,36,48,0.35);
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .book-card:hover .book-cover{
+    transform: translateY(-6px);
+    box-shadow: 0 26px 34px -14px rgba(27,36,48,0.45);
+  }
+  .book-cover h3{
+    font-size: 1.25rem;
+    color: var(--paper);
+    line-height: 1.2;
+  }
+  .book-cover .author{
+    font-family: 'Inter', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(250,246,239,0.75);
+    margin-top: 0.6rem;
+  }
+  .book-meta{ margin-top: 0.9rem; }
+  .book-meta .cat{
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--burgundy);
+  }
+  .book-meta .price{
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .cover-1{ background: linear-gradient(160deg, #7A2E2E, #5c2222); }
+  .cover-2{ background: linear-gradient(160deg, #1B2430, #2c3a4d); }
+  .cover-3{ background: linear-gradient(160deg, #C9A15A, #a9824a); }
+  .cover-4{ background: linear-gradient(160deg, #3E5C50, #2b4238); }
+
+  /* ---------- Shelf strip (categories) ---------- */
+  .shelf{ background: var(--ink); }
+  .shelf .section-head{ border-color: rgba(242,232,213,0.15); }
+  .shelf .section-head h2, .shelf .eyebrow{ color: var(--paper); }
+  .shelf .eyebrow{ color: var(--gold); }
+  .cat-item{
+    border: 1px solid rgba(242,232,213,0.18);
+    border-radius: 2px;
+    padding: 1.6rem 1.4rem;
+    height: 100%;
+    transition: border-color .2s ease, background .2s ease;
+  }
+  .cat-item:hover{ border-color: var(--gold); background: rgba(242,232,213,0.04); }
+  .cat-item .cat-title{ color: var(--paper); font-size: 1.15rem; }
+  .cat-item .cat-count{
+    font-family: 'Inter', sans-serif;
+    font-size: 0.78rem;
+    color: rgba(242,232,213,0.55);
+  }
+
+  /* ---------- Quote / bookmark divider ---------- */
+  .bookmark-block{
+    background: var(--parchment);
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+    padding: 4.5rem 0;
+    position: relative;
+  }
+  .bookmark-block blockquote{
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: clamp(1.4rem, 2.6vw, 2rem);
+    max-width: 42rem;
+    margin: 0 auto;
+    text-align: center;
+    color: var(--ink);
+  }
+  .bookmark-block .attribution{
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--burgundy);
+    display: block;
+    margin-top: 1.2rem;
+    text-align: center;
+  }
+
+  /* ---------- Newsletter ---------- */
+  .newsletter{
+    background: var(--paper);
+  }
+  .newsletter-box{
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 3px;
+    padding: 3.5rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .newsletter-box::after{
+    content: "";
+    position: absolute;
+    top: -20px; right: 40px;
+    width: 46px; height: 90px;
+    background: var(--burgundy);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+  }
+  .newsletter-box h2{ color: var(--paper); font-size: 1.9rem; }
+  .newsletter-box p{ color: rgba(250,246,239,0.75); max-width: 30rem; }
+  .newsletter-box .form-control{
+    border-radius: 2px;
+    border: 1px solid rgba(242,232,213,0.25);
+    background: rgba(242,232,213,0.06);
+    color: var(--paper);
+    padding: 0.75rem 1rem;
+    font-family: 'Source Serif 4', serif;
+  }
+  .newsletter-box .form-control::placeholder{ color: rgba(242,232,213,0.45); }
+  .newsletter-box .form-control:focus{ box-shadow: none; border-color: var(--gold); background: rgba(242,232,213,0.09); }
+  .btn-gold{
+    background: var(--gold);
+    border: 1px solid var(--gold);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 0.88rem;
+    padding: 0.75rem 1.4rem;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+  .btn-gold:hover{ background: #d9b06e; border-color: #d9b06e; color: var(--ink); }
+
+  /* ---------- Footer ---------- */
+  footer{
+    background: var(--ink);
+    color: rgba(242,232,213,0.6);
+    padding: 3rem 0 2rem;
+    font-size: 0.9rem;
+  }
+  footer .footer-brand{
+    font-family: 'Fraunces', serif;
+    color: var(--paper);
+    font-size: 1.3rem;
+    font-weight: 700;
+  }
+  footer a{ color: rgba(242,232,213,0.6); text-decoration: none; }
+  footer a:hover{ color: var(--gold); }
+  footer .footer-hr{ border-color: rgba(242,232,213,0.12); margin: 2rem 0 1.5rem; }
+
+  @media (prefers-reduced-motion: reduce){
+    .book-card:hover .book-cover{ transform: none; }
+    * { transition: none !important; }
+  }
+
+  a.nav-link:focus-visible, .btn:focus-visible, input:focus-visible{
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="#">Margin<em>alia</em></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+      <ul class="navbar-nav align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="#shelves">Shelves</a></li>
+        <li class="nav-item"><a class="nav-link" href="#featured">Featured</a></li>
+        <li class="nav-item"><a class="nav-link" href="#newsletter">Dispatch</a></li>
+        <li class="nav-item ms-lg-3 mt-2 mt-lg-0"><a class="btn btn-ink" href="#featured">Browse Shop</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<header class="hero">
+  <div class="container position-relative">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <p class="eyebrow mb-3">Independent · Since 1994</p>
+        <h1 class="mb-4">Books picked by<br><span class="italic-accent">people who read them.</span></h1>
+        <p class="lead mb-4">No algorithm decides what lands on our tables. Every title in Marginalia is hand-sold by a bookseller who finished it — and wants to talk to you about the ending.</p>
+        <div class="search-bar d-flex mb-3">
+          <input type="text" class="form-control" placeholder="Search for a title, author, or mood…">
+          <button class="btn">Search</button>
+        </div>
+        <p class="small" style="color: rgba(250,246,239,0.55); font-family:'Inter',sans-serif;">Free local delivery on orders over ₹999</p>
+      </div>
+      <div class="col-lg-6 d-none d-lg-flex justify-content-center">
+        <div class="spine-stack">
+          <div class="spine cover-1" style="width:56px; height:88%;"><span>The Salt Path</span></div>
+          <div class="spine cover-2" style="width:48px; height:100%;"><span>Nocturne No. 4</span></div>
+          <div class="spine cover-3" style="width:52px; height:78%;"><span>Field Notes</span></div>
+          <div class="spine cover-4" style="width:44px; height:92%;"><span>The Long Thaw</span></div>
+          <div class="spine cover-2" style="width:50px; height:70%;"><span>Marginalia</span></div>
+          <div class="spine cover-1" style="width:46px; height:96%;"><span>Quiet Hours</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Featured books -->
+<section class="section" id="featured">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow mb-2">On the front table</p>
+        <h2>This week's picks</h2>
+      </div>
+      <span class="section-num">04 titles</span>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-6 col-lg-3">
+        <a href="#" class="book-card">
+          <div class="book-cover cover-1">
+            <div>
+              <h3>The Salt Path</h3>
+              <p class="author">Adrienne Cole</p>
+            </div>
+          </div>
+          <div class="book-meta d-flex justify-content-between">
+            <span class="cat">Memoir</span>
+            <span class="price">₹499</span>
+          </div>
+        </a>
+      </div>
+      <div class="col-6 col-lg-3">
+        <a href="#" class="book-card">
+          <div class="book-cover cover-2">
+            <div>
+              <h3>Nocturne No. 4</h3>
+              <p class="author">Femi Adeyemi</p>
+            </div>
+          </div>
+          <div class="book-meta d-flex justify-content-between">
+            <span class="cat">Fiction</span>
+            <span class="price">₹599</span>
+          </div>
+        </a>
+      </div>
+      <div class="col-6 col-lg-3">
+        <a href="#" class="book-card">
+          <div class="book-cover cover-3">
+            <div>
+              <h3>Field Notes</h3>
+              <p class="author">Priya Raman</p>
+            </div>
+          </div>
+          <div class="book-meta d-flex justify-content-between">
+            <span class="cat">Essays</span>
+            <span class="price">₹450</span>
+          </div>
+        </a>
+      </div>
+      <div class="col-6 col-lg-3">
+        <a href="#" class="book-card">
+          <div class="book-cover cover-4">
+            <div>
+              <h3>The Long Thaw</h3>
+              <p class="author">Marcus Ito</p>
+            </div>
+          </div>
+          <div class="book-meta d-flex justify-content-between">
+            <span class="cat">Science</span>
+            <span class="price">₹650</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Shelves / categories -->
+<section class="section shelf" id="shelves">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow mb-2">Find your section</p>
+        <h2>Browse the shelves</h2>
+      </div>
+      <span class="section-num" style="color: rgba(242,232,213,0.55);">6 sections</span>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-6 col-md-4 col-lg-2">
+        <a href="#" class="text-decoration-none">
+          <div class="cat-item">
+            <p class="cat-title mb-1">Fiction</p>
+            <p class="cat-count mb-0">312 titles</p>
+          </div>
+        </a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <a href="#" class="text-decoration-none">
+          <div class="cat-item">
+            <p class="cat-title mb-1">Poetry</p>
+            <p class="cat-count mb-0">88 titles</p>
+          </div>
+        </a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <a href="#" class="text-decoration-none">
+          <div class="cat-item">
+            <p class="cat-title mb-1">History</p>
+            <p class="cat-count mb-0">146 titles</p>
+          </div>
+        </a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <a href="#" class="text-decoration-none">
+          <div class="cat-item">
+            <p class="cat-title mb-1">Science</p>
+            <p class="cat-count mb-0">97 titles</p>
+          </div>
+        </a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <a href="#" class="text-decoration-none">
+          <div class="cat-item">
+            <p class="cat-title mb-1">Children's</p>
+            <p class="cat-count mb-0">204 titles</p>
+          </div>
+        </a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <a href="#" class="text-decoration-none">
+          <div class="cat-item">
+            <p class="cat-title mb-1">Art &amp; Design</p>
+            <p class="cat-count mb-0">61 titles</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Quote / bookmark block -->
+<section class="bookmark-block">
+  <div class="container">
+    <blockquote>"A room without books is like a body without a soul."</blockquote>
+    <span class="attribution">— Cicero, on our staff pick shelf</span>
+  </div>
+</section>
+
+<!-- Newsletter -->
+<section class="section newsletter" id="newsletter">
+  <div class="container">
+    <div class="newsletter-box">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-6">
+          <p class="eyebrow mb-2" style="color: var(--gold);">The Marginalia Dispatch</p>
+          <h2 class="mb-2">One good book, every Sunday.</h2>
+          <p class="mb-0">A short note from our booksellers — no bestseller lists, no algorithms. Just one recommendation worth your weekend.</p>
+        </div>
+        <div class="col-lg-6">
+          <form class="d-flex flex-column flex-sm-row gap-2">
+            <input type="email" class="form-control" placeholder="you@example.com" required>
+            <button type="submit" class="btn btn-gold">Subscribe</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <p class="footer-brand mb-2">Marginalia</p>
+        <p class="mb-0">14 Coleridge Lane<br>Open daily, 9am – 8pm</p>
+      </div>
+      <div class="col-6 col-lg-2">
+        <p class="text-uppercase small mb-3" style="letter-spacing:0.08em; font-family:'Inter',sans-serif; color: rgba(242,232,213,0.9);">Shop</p>
+        <p class="mb-2"><a href="#featured">Featured</a></p>
+        <p class="mb-2"><a href="#shelves">Shelves</a></p>
+        <p class="mb-0"><a href="#">Gift Cards</a></p>
+      </div>
+      <div class="col-6 col-lg-2">
+        <p class="text-uppercase small mb-3" style="letter-spacing:0.08em; font-family:'Inter',sans-serif; color: rgba(242,232,213,0.9);">Store</p>
+        <p class="mb-2"><a href="#">About</a></p>
+        <p class="mb-2"><a href="#">Events</a></p>
+        <p class="mb-0"><a href="#">Contact</a></p>
+      </div>
+      <div class="col-lg-4">
+        <p class="text-uppercase small mb-3" style="letter-spacing:0.08em; font-family:'Inter',sans-serif; color: rgba(242,232,213,0.9);">Follow along</p>
+        <p class="mb-0"><a href="#">Instagram</a> · <a href="#">Newsletter archive</a></p>
+      </div>
+    </div>
+    <hr class="footer-hr">
+    <p class="mb-0 small">© 2026 Marginalia Bookstore. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
